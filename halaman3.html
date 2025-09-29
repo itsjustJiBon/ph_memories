@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kata-Kata Hari Ini</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .container {
+  text-align: center;
+  padding: 2rem;
+}
+
+.profile-img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #0074D9;
+  margin-bottom: 1rem;
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+  </style>
+</head>
+<body>
+    <audio autoplay loop>
+      <source id="sound" src="" type="audio/mpeg" />
+    </audio>
+  
+    <div class="container fade-in">
+      <img id="profile-img" src="" alt="Foto Anggota" class="profile-img" />
+      <h2 id="nama">Nama Anggota</h2>
+      <p id="ucapan1" align="justify">Ucapan akan tampil di sini.<br></p>
+      <p id="ucapan2" align="justify">Ucapan akan tampil di sini.</p>
+    </div>
+  
+    <script>
+      const id = sessionStorage.getItem("userId");
+
+      const dataUcapan = {
+        "Sekre1": {
+          nama: "HeYo Teteh!!!",
+          foto: "assets/picture/teteh.jpg", // 🔧 Ganti sesuai file
+          ucapan1: "Teh..., makasih banget yaw udah jadi sekretaris yang luar biasa selama periode kepengurusan ini. Maapin kalo dari aku banyak salah wkwk. Kamu ini gak cuman andal urusan ngatur semua hal (administrasi), tapi juga temen yang selalu bisa diandalkan untuk membawa semangat dan keceriaan di setiap kesempatan kita di PH ini. Kerja keras dan dedikasimu bikin kita semua makin kompak dan aku yakin we grow better here.",
+          ucapan2: "Tapi gak kerasa yaa, sudah di akhir saja masanyaa hhaha. I just wanna say, once again terima kasih sudah jadi teman yang baik, inspiratif, dan vibes bringer sejati (~toss dulu bro 💙). Semoga perjalananmu ke depan penuh kebahagiaan yaww. Semangat buat 1 tahun lagi di Solinep tercintaah ini — dan semoga, ntar udangannya cepet sampe yaa sama mamas solomu ituu. Biar bisa puas makan sosis sama selat Solo pas resepsi ntar! Wkwk, sukses terus pokok nya, Teh!",
+          sound: "assets/music/bgm28.mp3"
+        },
+        "Sekre2": {
+          nama: "Hai Reva...",
+          foto: "assets/picture/reva.jpg", // 🔧 Ganti sesuai file
+          ucapan1: "Rev, makasih banyak ya udah nemenin satu periode ini jadi Sekre II yang luar biasa. Di tengah kesibukan kamu yang kadang sepadet ituu, kalo aku kekknya udah nyerah duluan wkwk. But kamu tetap hadir dan kasih versi terbaik kamu buat PH dan PP ini. Dan itu tuh bukan hal kecil, serius. Makasih juga sering kasih masukan dan remind buat aku yang random dan kadang nyebelin ini (maapin yak wkwk). We know, kamu nggak cuma kerja, tapi juga mikir, peduli, dan bener-bener hadir dan berusaha buat organisasi ini.",
+          ucapan2: "Jadi yang tiba-tiba udah akhir masa jabatan ini, aku cuma pengen bilang : terima kasih, bener-bener terima kasih. Udah jadi sekre yang baik, yang meski lagi padat-padatnya tetap kasih performa terbaik!!!. Makasih juga buat semua effort kamu yang kadang mungkin banyak yang nggak tahu, tapi ngaruh banget. Semoga semua effort kamu dapet balesan yang terbaik juga yaw (eh, atau udah dibales ya? dapet Pak RT misalnya?! wkwk). Dan yang paling penting, semangat terus ya buat nuntun dan bimbing PH kecil. Bareng Mila sekarang kalian sesepuhnya PH ( ampun sepuhh hhahahaha). You’re built for this, Rev! 💙",
+          sound: "assets/music/bgm29.mp3"
+        },
+        "Bendahara2": {
+          nama: "Hi Mila...",
+          foto: "assets/picture/mila.jpg", // 🔧 Ganti sesuai file
+          ucapan1: "Milaaa~ makasih banyak ya udah jadi bendahara yang keren banget selama satu periode ini. Meski lebih ke model do it alone karena jalan sendiri, tanpa partner Bendahara I. kamu tetap jalan terus tanpa ngeluh (sampe beres malahhh, saluttt ) . Itu bukan hal yang gampang, tapi kamu ngelewatinya dengan cara yang super tangguh. Setiap ada yang perlu diurusin, kamu bakal usahain. Nggak pernah setengah-setengah kalau soal ngurus PH dan bantuin temen-teman kamuu, selalu total walaupun kadang keliatan capeknya. Tapi tetep, kamu ngusahain yang terbaik buat semuanya. Respect banget buat effort dan kepedulian yang udah kamu kasih selama ini!",
+          ucapan2: "Sekarang udah di ujung periode saja guys, jadi aku cuma pengen bilang : makasih banyaakk- banyaakk untuk segalanya. Kamu nggak cuma jadi bendahara, tapi juga bagian penting dari kekompakan kita semua. Semoga semua energi, waktu, dan ketulusan kamu selama ini dibales sama yang Maha Baik, dan mungkin… sama Bapa yang baru juga kali ya? 😏 wkwkwk. Jangan lupa terus semangat buat ngebimbing PH kecil nanti, karena kamu jelas punya jiwa pengayom yang tulus banget. Tetap jadi Mila yang kuat, sabar, dan bikin semua orang nyaman yaa. 💙",
+          sound: "assets/music/bgm29.mp3"
+        }
+      };
+
+      const data = dataUcapan[id];
+      if (data) {
+        document.getElementById("sound").src = data.sound;
+        document.getElementById("nama").textContent = data.nama;
+        document.getElementById("profile-img").src = data.foto;
+        document.getElementById("ucapan1").textContent = data.ucapan1;
+        document.getElementById("ucapan2").textContent = data.ucapan2;
+      } else {
+        document.getElementById("ucapan").textContent = "Data tidak ditemukan.";
+      }
+    </script>
+</body>

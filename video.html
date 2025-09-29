@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Video?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="halaman-video">
+  <div class="container fade-in">
+    <h2 class="judul-video">Coba Deh Klik Dulu...</h2>
+
+    <div class="video-wrapper" id="videoWrapper">
+      <video id="orgVideo" class="video-box" src="video.mp4" poster="thumb.jpg"></video>
+      <div class="video-overlay" id="playOverlay">▶</div>
+    </div>
+
+    <button id="btnLanjut" class="btn-lanjut" disabled hidden>Bentar doang yak? wkwk</button>
+  </div>
+
+  <script>
+    const video = document.getElementById("orgVideo");
+    const overlay = document.getElementById("playOverlay");
+    const lanjutBtn = document.getElementById("btnLanjut");
+
+    // Play video saat wrapper diklik
+    document.getElementById("videoWrapper").addEventListener("click", () => {
+      if (video.paused) {
+        video.play();
+        overlay.style.display = "none";
+      } else {
+        video.pause();
+        overlay.style.display = "flex";
+      }
+    });
+
+    // Saat video selesai, munculkan tombol lanjut
+    video.addEventListener("ended", () => {
+      lanjutBtn.disabled = false;
+      lanjutBtn.hidden = false;
+    });
+
+    lanjutBtn.addEventListener("click", () => {
+      window.location.href = "halaman3.html";
+    });
+  </script>
+</body>
+</html>
